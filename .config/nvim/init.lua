@@ -1,2 +1,3 @@
-require("petergtz.core")
-require("petergtz.lazy")
+require("options")
+require("keymaps")
+require("plugin")
