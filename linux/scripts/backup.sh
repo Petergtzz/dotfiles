@@ -5,12 +5,14 @@ set -euo pipefail
 umask 077
 
 CONTAINER=""                           # change 
-DB="postgres"
+DB=""                                  # change (app database, not always "postgres")
 APP=""                                 # change
 BACKUP_DIR="/var/backups/postgres"
 KEEP_DAYS=7
 REMOTE="b2:pgutierrez/$APP/$DB"
 HC_URL=""                              # optional healthchecks.io ping URL
+
+: "${CONTAINER:?set CONTAINER}" "${APP:?set APP}" "${DB:?set DB}"
 
 FILE="$BACKUP_DIR/$APP-$DB-$(date +%Y%m%d-%H%M%S).dmp"
 [[ -n "$HC_URL" ]] && curl -fsS -m 10 "$HC_URL/start" >/dev/null || true
