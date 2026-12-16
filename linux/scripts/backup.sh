@@ -9,7 +9,7 @@ DB="postgres"
 APP=""                                 # change
 BACKUP_DIR="/var/backups/postgres"
 KEEP_DAYS=7
-REMOTE="b2:pgutierrez/$APP/"
+REMOTE="b2:pgutierrez/$APP/$DB"
 HC_URL=""                              # optional healthchecks.io ping URL
 
 FILE="$BACKUP_DIR/$APP-$DB-$(date +%Y%m%d-%H%M%S).dmp"
@@ -21,7 +21,7 @@ docker exec "$CONTAINER" pg_dump -U postgres --format=custom --no-acl --no-owner
 mv "$FILE.tmp" "$FILE"
 
 echo "[$(date)] uploading to $REMOTE"
-rclone copyto --no-check-dest "$FILE" "$REMOTE$(basename "$FILE")"
+rclone copyto --no-check-dest "$FILE" "$REMOTE/$(basename "$FILE")"
 
 find "$BACKUP_DIR" -name '*.dmp' -mtime +"$KEEP_DAYS" -delete
 find "$BACKUP_DIR" -name '*.tmp' -mmin +60 -delete
